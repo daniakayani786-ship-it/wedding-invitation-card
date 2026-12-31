@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Wedding & Nikah Invitation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. CREATOR FORM SCREEN -->
+  <div id="creator-screen" class="container">
+    <div class="badge">✨ ROYAL NIKAH & WEDDING EDITION ✨</div>
+    <h1>Create Digital Wedding Invite</h1>
+    <p class="subtitle">Design an elegant online invitation with live countdown, venue map & WhatsApp RSVP.</p>
+
+    <div class="box">
+      <h3>1. Couple Names</h3>
+      <div class="grid-2">
+        <input type="text" id="brideName" placeholder="Bride's Name (e.g. Ayesha)">
+        <input type="text" id="groomName" placeholder="Groom's Name (e.g. Bilal)">
+      </div>
+      <input type="text" id="eventType" value="Nikah & Wedding Ceremony">
+    </div>
+
+    <div class="box">
+      <h3>2. Date, Time & Venue</h3>
+      <label>Wedding Date & Time (for live countdown)</label>
+      <input type="datetime-local" id="weddingDate">
+      <input type="text" id="venueName" placeholder="Hall / Venue Name (e.g. Royal Marquee, Islamabad)">
+      <input type="text" id="mapLink" placeholder="Google Maps Link (optional)">
+    </div>
+
+    <div class="box">
+      <h3>3. Invitation Message & RSVP</h3>
+      <textarea id="inviteMsg" rows="3">With the blessings of Allah (SWT) and our parents, we joyfully invite you to grace our wedding celebration with your presence and prayers.</textarea>
+      <input type="text" id="rsvpPhone" placeholder="Host WhatsApp Number (e.g. 923001234567)">
+    </div>
+
+    <button type="button" id="createInviteBtn" class="main-btn">💍 GENERATE INVITATION CARD</button>
+  </div>
+
+  <!-- 2. INVITATION CARD DISPLAY SCREEN -->
+  <div id="invite-screen" class="container hidden center">
+    <div class="invite-card">
+      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      <div class="badge" id="dispEvent">NIKAH & WEDDING CEREMONY</div>
+
+      <h1 class="couple-title">
+        <span id="dispBride">Ayesha</span>
+        <span class="amp">&</span>
+        <span id="dispGroom">Bilal</span>
+      </h1>
+
+      <p class="invite-body" id="dispMsg"></p>
+
+      <!-- Live Countdown -->
+      <div class="countdown-box">
+        <div class="time-unit"><span id="days">00</span><small>Days</small></div>
+        <div class="time-unit"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-unit"><span id="mins">00</span><small>Mins</small></div>
+        <div class="time-unit"><span id="secs">00</span><small>Secs</small></div>
+      </div>
+
+      <div class="details-box">
+        <p>📅 <strong id="dispDateText">Date & Time</strong></p>
+        <p>📍 <strong id="dispVenue">Venue Location</strong></p>
+      </div>
+
+      <div class="btn-row">
+        <a id="dispMapBtn" href="#" target="_blank" class="action-btn map-btn hidden">🗺️ View Location Map</a>
+        <a id="dispRsvpBtn" href="#" target="_blank" class="action-btn rsvp-btn">✅ Confirm RSVP on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- Share Controls for Creator -->
+    <div id="share-controls" class="box" style="margin-top:20px;">
+      <h3>📤 Share Invitation Link</h3>
+      <input type="text" id="inviteLinkBox" readonly>
+      <div class="btn-row">
+        <button type="button" id="copyInviteBtn" class="small-btn">📋 Copy Link</button>
+        <button type="button" id="shareInviteBtn" class="small-btn wa-bg">🚀 Share Anywhere</button>
+        <button type="button" id="newInviteBtn" class="small-btn">✨ Edit / New</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
